@@ -484,14 +484,14 @@
   ];
 
   const postsData = [
-    { id: 8, authorId: "truck", title: "로비 뚫기 직전이다. X동욱 딱대라", time: "14:38", views: "14203", upvotes: "892", replies: 125, content: "포르쉐로 입구 막아놨다.<br>사장 내려올때까지 여기서 한발짝도 안움직임.<br>환불 소송 갈 사람 댓글 달아라." },
-    { id: 7, authorId: "david_dc", title: "사실 재화 복사버그 내가 심음 ㅋㅋㅋ", time: "14:35", views: "25012", upvotes: "1520", replies: 340, content: "이력서에 '재화 999배 복사 로직 구현 및 경제 시스템 파괴 경험' 쓴다 ㅍㅌ자치냐?<br>퇴사자 코드라고 구라치고 월루중 개꿀~" },
-    { id: 6, authorId: "free2play", title: "[속보] 데스마치 직원들 모니터 들고 튀는중 ㅋㅋㅋ", time: "14:30", views: "25000", upvotes: "640", replies: 88, content: "아까 보니까 어떤 여자애가 커피머신 들고 나가던데 ㅋㅋㅋ<br>야반도주 오피셜 떴다 팝콘 가져와라" },
-    { id: 5, authorId: "sophia_dc", title: "야 나 데스마치 CS인데 질문받는다", time: "14:25", views: "18900", upvotes: "1200", replies: 210, content: "X발 환불 메일 들어오는거 걍 다 매크로로 '수락' 누르고 있다.<br>회사 망하든 말든 내 알빠노 ㅋㅋㅋ 나한테 잘보이면 환불 1순위로 처리해줌" },
-    { id: 4, authorId: "emma_dc", title: "회사 망하는 브이로그 찍으면 조회수 잘나올까?", time: "14:20", views: "5200", upvotes: "120", replies: 45, content: "방금 사장님 골프채 들고 도망가는거 찍음 ㅎㅎ<br>제목 '섭종 1보 직전 게임사 신입사원의 하루' 어떰?" },
-    { id: 3, authorId: "ahjae", title: "트럭 3대 추가 발주했심더. 형님들 힘 보태주이소", time: "14:10", views: "8900", upvotes: "450", replies: 60, content: "내 돈 내놔라 이놈들아!!<br>리니X 하다가 넘어왔드만 뒤통수를 이래 치네." },
-    { id: 2, authorId: "youtuber", title: "🔴[LIVE] 야반도주 현장 급습! 구독과 좋아요 부탁드려요!", time: "14:05", views: "50000", upvotes: "3200", replies: 890, content: "구독자 여러분 지금 야반도주 현장입니다!<br>변호사님 모시고 합의금 뜯어내는 꿀팁 방출합니다." },
-    { id: 1, authorId: "landlord", title: "이 건물 관리인입니다. 3층 겜회사 전기 내립니다 ㅅㄱ", time: "13:30", views: "12000", upvotes: "990", replies: 150, content: "밀린 월세 석 달 치 안주면 서버실 전원 차단기 내린다.<br>용역 형님들 대기중이다." }
+    { id: 8, authorId: "truck", title: "로비 뚫기 직전이다. X동욱 딱대라", time: "14:38", views: "14203", upvotes: "892", replies: 125, content: "포르쉐로 입구 막아놨다.<br>사장 내려올때까지 여기서 한발짝도 안움직임.<br>환불 소송 갈 사람 댓글 달아라.", comments: [{author: "ㅇㅇ(118.235)", text: "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 팝콘 꿀맛이노", time: "14:40"}, {author: "무과금전사", text: "성지순례 왔습니다. 로또 당첨되게 해주세요.", time: "14:42"}, {author: "전사아재용식", text: "행님 저도 곧 도착합니더!!", time: "14:45"}] },
+    { id: 7, authorId: "david_dc", title: "사실 재화 복사버그 내가 심음 ㅋㅋㅋ", time: "14:35", views: "25012", upvotes: "1520", replies: 340, content: "이력서에 '재화 999배 복사 로직 구현 및 경제 시스템 파괴 경험' 쓴다 ㅍㅌ자치냐?<br>퇴사자 코드라고 구라치고 월루중 개꿀~", comments: [{author: "ㅇㅇ(223.39)", text: "미친놈아 ㅋㅋㅋㅋㅋㅋㅋ", time: "14:36"}, {author: "데스마치알바생", text: "너 누군지 안다 조심해라 ㅋㅋㅋ", time: "14:38"}] },
+    { id: 6, authorId: "free2play", title: "[속보] 데스마치 직원들 모니터 들고 튀는중 ㅋㅋㅋ", time: "14:30", views: "25000", upvotes: "640", replies: 88, content: "아까 보니까 어떤 여자애가 커피머신 들고 나가던데 ㅋㅋㅋ<br>야반도주 오피셜 떴다 팝콘 가져와라", comments: [{author: "브이로그꿈나무", text: "어? 그거 전데 ㅠㅠ 훔치는거 아니고 중고마켓 직거래 하러 가는거예요!", time: "14:32"}, {author: "ㅇㅇ(14.32)", text: "도둑년아 ㅋㅋㅋㅋ", time: "14:35"}] },
+    { id: 5, authorId: "sophia_dc", title: "야 나 데스마치 CS인데 질문받는다", time: "14:25", views: "18900", upvotes: "1200", replies: 210, content: "X발 환불 메일 들어오는거 걍 다 매크로로 '수락' 누르고 있다.<br>회사 망하든 말든 내 알빠노 ㅋㅋㅋ 나한테 잘보이면 환불 1순위로 처리해줌", comments: [{author: "전사아재용식", text: "선상님 제발 제꺼 먼저 좀 부탁드립니더 ㅠㅠ 5천 태웠심더", time: "14:26"}, {author: "ㅇㅇ(59.10)", text: "이게 게임이지 ㅋㅋㅋㅋㅋ", time: "14:28"}] },
+    { id: 4, authorId: "emma_dc", title: "회사 망하는 브이로그 찍으면 조회수 잘나올까?", time: "14:20", views: "5200", upvotes: "120", replies: 45, content: "방금 사장님 골프채 들고 도망가는거 찍음 ㅎㅎ<br>제목 '섭종 1보 직전 게임사 신입사원의 하루' 어떰?", comments: [{author: "사이버렉카 유튜버", text: "영상 저한테 넘기시면 사례금 드립니다. 연락주세요.", time: "14:22"}, {author: "ㅇㅇ(221.15)", text: "진짜 맑은 눈의 광인이다 ㅋㅋㅋㅋㅋ", time: "14:25"}] },
+    { id: 3, authorId: "ahjae", title: "트럭 3대 추가 발주했심더. 형님들 힘 보태주이소", time: "14:10", views: "8900", upvotes: "450", replies: 60, content: "내 돈 내놔라 이놈들아!!<br>리니X 하다가 넘어왔드만 뒤통수를 이래 치네.", comments: [{author: "어둠의흑염룡", text: "수고하십니다. 저도 앞문 막고 있겠습니다.", time: "14:12"}, {author: "무과금전사", text: "틀니 딱딱거리는 소리 여기까지 들리노 ㅋㅋ", time: "14:15"}] },
+    { id: 2, authorId: "youtuber", title: "🔴[LIVE] 야반도주 현장 급습! 구독과 좋아요 부탁드려요!", time: "14:05", views: "50000", upvotes: "3200", replies: 890, content: "구독자 여러분 지금 야반도주 현장입니다!<br>변호사님 모시고 합의금 뜯어내는 꿀팁 방출합니다.", comments: [{author: "ㅇㅇ(118.235)", text: "변호사 표정 ㅈㄴ 살벌하노 ㄷㄷ", time: "14:08"}, {author: "전담 변호사", text: "법적으로 문제 없는 선에서 진행 중입니다.", time: "14:10"}] },
+    { id: 1, authorId: "landlord", title: "이 건물 관리인입니다. 3층 겜회사 전기 내립니다 ㅅㄱ", time: "13:30", views: "12000", upvotes: "990", replies: 150, content: "밀린 월세 석 달 치 안주면 서버실 전원 차단기 내린다.<br>용역 형님들 대기중이다.", comments: [{author: "ㅇㅇ(223.39)", text: "빨리 내려라 이기 ㅋㅋㅋㅋ", time: "13:35"}, {author: "데스마치알바생", text: "아싸 오늘 퇴근 일찍 하겠네", time: "13:40"}] }
   ];
 
   window.onload = () => {
@@ -500,24 +500,28 @@
     ["brian", "emma", "david", "chloe", "luna", "kevin", "sophia"].forEach(id => {
       let li = document.createElement('li');
       li.innerText = npcs[id].name + " (" + npcs[id].nickname + ")";
-      li.onclick = () => openModal(id);
+      li.onclick = () => loadDM(id);
       dmList.appendChild(li);
     });
 
-    // Render Messenger Chats
-    const chatContainer = document.getElementById('chat-messages-container');
-    chats.forEach(chat => {
-      let div = document.createElement('div');
-      div.className = 'msg-item';
-      div.innerHTML = `
-        <div class="msg-avatar" onclick="openModal('${chat.id}')">${npcs[chat.id].name[0]}</div>
-        <div class="msg-body">
-          <div><span class="msg-author" onclick="openModal('${chat.id}')">${npcs[chat.id].nickname}</span> <span class="msg-time">${chat.time}</span></div>
-          <div class="msg-text">${chat.msg}</div>
-        </div>
-      `;
-      chatContainer.appendChild(div);
+    // Render Channel List
+    const channelListContainer = document.querySelector('.channel-list');
+    channelListContainer.innerHTML = '';
+    const channels = [
+      { id: "notice", name: "공지사항" },
+      { id: "dev_urgent", name: "개발팀_긴급", active: true },
+      { id: "design", name: "디자인팀" }
+    ];
+    channels.forEach(ch => {
+      let li = document.createElement('li');
+      if (ch.active) li.classList.add('active');
+      li.innerText = ch.name;
+      li.onclick = (e) => loadChannel(ch.id, e.target);
+      channelListContainer.appendChild(li);
     });
+
+    // Load initial chat
+    loadChannel('dev_urgent', channelListContainer.querySelector('.active'));
 
     // Render Gallery Posts
     const postContainer = document.getElementById('post-list-container');
@@ -539,6 +543,124 @@
     });
   };
 
+  const dmData = {
+    "brian": [
+      { id: "brian", time: "오전 10:15", msg: "혹시 오늘 오후에 외부 미팅 일정 아시나요?" },
+      { id: "me", time: "오전 10:20", msg: "사장님, 오늘 오후에 유저 대표단 방문 일정이..." },
+      { id: "brian", time: "오전 10:25", msg: "아 저 오늘 아파서 반차 쓰고 병원 좀 가보겠습니다~ 수고하세요!" }
+    ],
+    "emma": [
+      { id: "emma", time: "오전 11:30", msg: "대리님! 탕비실에 있던 홍삼스틱 다 어디갔는지 아세요?" },
+      { id: "me", time: "오전 11:32", msg: "글쎄요... 유진씨 혹시 가방에..." },
+      { id: "emma", time: "오전 11:35", msg: "어머! 제 가방에 왜 이런게 있죠? 신기하네요 ㅎㅎㅎㅎ" }
+    ],
+    "david": [
+      { id: "me", time: "오후 1:10", msg: "도윤씨, 이거 버그 티켓 좀 확인해주실 수 있나요?" },
+      { id: "david", time: "오후 1:25", msg: "아 그거 제가 짠거 아님. 퇴사자가 짠거라 못건드려요." },
+      { id: "david", time: "오후 1:26", msg: "그리고 저 지금 코테 치는 중이라 바쁩니다. 알빠노?" }
+    ],
+    "chloe": [
+      { id: "chloe", time: "오후 1:50", msg: "야 이 XX들아 서버 당장 안 내리고 뭐하냐!!!!" },
+      { id: "chloe", time: "오후 1:51", msg: "내 위장약 어딨어!! 나 오늘 병원 실려가면 니들이 책임질래?!!" },
+      { id: "me", time: "오후 1:55", msg: "팀장님 진정하세요..." }
+    ],
+    "luna": [
+      { id: "luna", time: "오전 11:00", msg: "저기요~ 제 자리 모니터 전원 선 뽑아도 되나요?" },
+      { id: "me", time: "오전 11:05", msg: "네? 모니터를 왜요...?" },
+      { id: "luna", time: "오전 11:10", msg: "당근마켓에 올렸는데 직거래 하러 오신대서요 호호홍" }
+    ],
+    "kevin": [
+      { id: "kevin", time: "오후 1:40", msg: "ㅋㅋㅋㅋㅋ 패킷 로스 99% ㅋㅋㅋㅋㅋ 재밌네 ㅋㅋㅋㅋ" },
+      { id: "me", time: "오후 1:42", msg: "태호씨 멘탈 괜찮으세요...?" },
+      { id: "kevin", time: "오후 1:45", msg: "서버실 가서 플러그 뽑고 올까요? 하하하" }
+    ],
+    "sophia": [
+      { id: "sophia", time: "오후 2:00", msg: "대리님, 저 환불 문의 다 승인 눌렀어요." },
+      { id: "me", time: "오후 2:05", msg: "네??? 전부 다요??" },
+      { id: "sophia", time: "오후 2:10", msg: "네. 어차피 망할 회사인데 뭐 어때요. 저 먼저 퇴근할게요." }
+    ]
+  };
+
+  const channelData = {
+    "notice": [
+      { id: "brian", time: "오전 09:00", msg: "@channel 여러분, 위기는 곧 기회입니다! 데스마치는 쓰러지지 않습니다!" },
+      { id: "chloe", time: "오전 09:05", msg: "사장님 제발 그만 좀 하세요... ㅠㅠ" }
+    ],
+    "dev_urgent": [
+      { id: "chloe", time: "오후 2:02", msg: "@Brian 사장님 서버 내릴까요? 유저들 본사 로비 부수고 들어오기 직전입니다." },
+      { id: "brian", time: "오후 2:05", msg: "팀장님 멘탈 잡으세요~ 위기를 기회로! 전 일단 외부 미팅 있어서 나갑니다." },
+      { id: "emma", time: "오후 2:08", msg: "앗 사장님 골프채 챙겨가시네요! 브이로그에 담아야지 📸" },
+      { id: "david", time: "오후 2:15", msg: "재화 복사 버그 퇴사자가 짠 코드라 저 못 고쳐요. 알빠노" },
+      { id: "kevin", time: "오후 2:20", msg: "하하하하하하하하하 서버 플러그 뽑아도 되나요 하하" },
+      { id: "luna", time: "오후 2:30", msg: "저기요 탕비실 커피머신 당근에 올렸는데 누가 산대요! 선 뺄게요~" },
+      { id: "sophia", time: "오후 2:35", msg: "유저 환불 문의 메일에 '저도 환불받고 싶네요' 라고 보냈습니다. 수고하십쇼." }
+    ],
+    "design": [
+      { id: "illustrator", time: "오전 10:00", msg: "저기요... 제 외주비 500만원 언제 입금되나요?" },
+      { id: "brian", time: "오전 10:30", msg: "아~ 지수님! 다음 달 결제일에 맞춰서 처리해드릴게요 ^^;;;" },
+      { id: "illustrator", time: "오전 10:35", msg: "저번 달에도 그렇게 말씀하셨잖아요 ㅠㅠ 로비로 찾아갈게요" }
+    ]
+  };
+
+  function updateActiveSidebarItem(element) {
+    const listItems = document.querySelectorAll('.channel-list li, .dm-list li');
+    listItems.forEach(li => li.classList.remove('active'));
+    if(element) element.classList.add('active');
+  }
+
+  function loadDM(npcId) {
+    // Find the corresponding li to make it active
+    const listItems = document.querySelectorAll('.dm-list li');
+    listItems.forEach(li => {
+      if (li.innerText.includes(npcs[npcId].nickname)) {
+        updateActiveSidebarItem(li);
+      }
+    });
+
+    const header = document.querySelector('.messenger-chat-header');
+    header.innerText = npcs[npcId].name;
+    header.style.setProperty('--before-content', '"@ "'); // small hack to change # to @
+    
+    renderChats(dmData[npcId] || []);
+  }
+
+  function loadChannel(channelId, element) {
+    updateActiveSidebarItem(element);
+    const header = document.querySelector('.messenger-chat-header');
+    const channels = { "notice": "공지사항", "dev_urgent": "개발팀_긴급", "design": "디자인팀" };
+    header.innerText = channels[channelId];
+    renderChats(channelData[channelId] || []);
+  }
+
+  function renderChats(chatList) {
+    const chatContainer = document.getElementById('chat-messages-container');
+    chatContainer.innerHTML = '';
+    chatList.forEach(chat => {
+      let div = document.createElement('div');
+      div.className = 'msg-item';
+      
+      let avatarHtml = `<div class="msg-avatar">?</div>`;
+      let authorHtml = `<span class="msg-author">알 수 없음</span>`;
+      
+      if (chat.id === 'me') {
+        avatarHtml = `<div class="msg-avatar" style="background:#1164A3; color:#fff;">나</div>`;
+        authorHtml = `<span class="msg-author">나</span>`;
+      } else if (npcs[chat.id]) {
+        avatarHtml = `<div class="msg-avatar" onclick="openModal('${chat.id}')">${npcs[chat.id].name[0]}</div>`;
+        authorHtml = `<span class="msg-author" onclick="openModal('${chat.id}')">${npcs[chat.id].nickname}</span>`;
+      }
+      
+      div.innerHTML = `
+        ${avatarHtml}
+        <div class="msg-body">
+          <div>${authorHtml} <span class="msg-time">${chat.time}</span></div>
+          <div class="msg-text">${chat.msg}</div>
+        </div>
+      `;
+      chatContainer.appendChild(div);
+    });
+  }
+
   function openPost(postId) {
     const post = postsData.find(p => p.id === postId);
     if(!post) return;
@@ -556,20 +678,21 @@
     document.getElementById('detail-body').innerHTML = post.content;
     document.getElementById('detail-comment-count').innerText = post.replies;
     
-    // mock comments
+    // render comments
     const commentsList = document.getElementById('detail-comments');
-    commentsList.innerHTML = `
-      <li class="comment-item">
-        <span class="comment-author">ㅇㅇ(118.235)</span>
-        <span class="comment-text">ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 팝콘 꿀맛이노</span>
-        <span class="comment-date">14:40</span>
-      </li>
-      <li class="comment-item">
-        <span class="comment-author">무과금전사</span>
-        <span class="comment-text">성지순례 왔습니다. 로또 당첨되게 해주세요.</span>
-        <span class="comment-date">14:42</span>
-      </li>
-    `;
+    commentsList.innerHTML = '';
+    if (post.comments && post.comments.length > 0) {
+      post.comments.forEach(comment => {
+        let li = document.createElement('li');
+        li.className = 'comment-item';
+        li.innerHTML = `
+          <span class="comment-author">${comment.author}</span>
+          <span class="comment-text">${comment.text}</span>
+          <span class="comment-date">${comment.time}</span>
+        `;
+        commentsList.appendChild(li);
+      });
+    }
   }
 
   function closePost() {

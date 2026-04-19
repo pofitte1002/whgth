@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>데스마치 소프트: 섭종 1보 직전</title>
+<style>
+  @font-face {
+      font-family: 'SchoolSafeUniverse';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2307-2@1.0/HakgyoansimWoojuR.woff2') format('woff2');
+      font-weight: normal;
+      font-display: swap;
+  }
+  
+  :root {
+    --bg-dark: #121212;
+    --slack-bg: #1A1D21;
+    --slack-sidebar: #19171D;
+    --board-bg: #0F0F0F;
+    --red-alert: #D32F2F;
+    --text-main: #E0E0E0;
+    --text-muted: #9E9E9E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { font-family: 'SchoolSafeUniverse', 'Malgun Gothic', sans-serif; background-color: #000; color: var(--text-main); overflow: hidden; width: 100vw; height: 100vh; }
+  
+  /* Intro Screen */
+  #intro {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #000; z-index: 9999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    cursor: pointer;
+    animation: alertFlash 3s infinite alternate;
+  }
+  @keyframes alertFlash {
+    0% { box-shadow: inset 0 0 50px rgba(255,0,0,0.1); }
+    100% { box-shadow: inset 0 0 150px rgba(255,0,0,0.4); }
+  }
+  .broken-screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+    pointer-events: none; opacity: 0.5;
+  }
+  .intro-text {
+    font-size: 2.2rem; font-weight: bold; color: #fff; text-align: center; z-index: 10;
+    text-shadow: 2px 2px 0 #f00, -2px -2px 0 #0ff;
+    animation: glitch 1s infinite alternate;
+    padding: 0 20px; word-break: keep-all; line-height: 1.4;
+  }
+  .sub-text { margin-top: 20px; color: var(--text-muted); font-size: 1rem; z-index: 10; animation: blink 1.5s infinite; }
+  @keyframes glitch {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 2px) }
+    40% { transform: translate(-2px, -2px) }
+    60% { transform: translate(2px, 2px) }
+    80% { transform: translate(2px, -2px) }
+    100% { transform: translate(0) }
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* OS Environment */
+  #os-environment {
+    position: relative; width: 100%; height: 100%;
+  }
+  
+  .icon-wrapper { display: flex; flex-direction: column; align-items: center; cursor: pointer; padding: 10px; border-radius: 8px; transition: background 0.2s; }
+  .app-icon { width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); margin-bottom: 8px; display: flex; justify-content: center; align-items: center; font-size: 30px;}
+  .slack-icon { background: linear-gradient(135deg, #4A154B, #611f69); color: #fff; }
+  .slack-icon::before { content: '#'; font-weight: bold; font-family: sans-serif; }
+  .gallery-icon { background: #fff; color: #333; border: 1px solid #ddd; }
+  .gallery-icon::before { content: 'D'; font-family: 'SchoolSafeUniverse', sans-serif; font-weight: 900; color: #D32F2F;}
+  .icon-label { color: #fff; font-size: 0.9rem; text-shadow: 1px 1px 2px #000; text-align: center; word-break: keep-all; line-height: 1.2; }
+
+  /* App Window Shared */
+  .app-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; position: relative; background: var(--bg-dark); }
+  
+  /* PC Specifics */
+  @media (min-width: 769px) {
+    #os-environment {
+      background: radial-gradient(circle at 50% 100%, #1a2a6c, #112 50%, #000 100%);
+    }
+    #icon-grid {
+      display: flex; flex-direction: column; padding: 20px; gap: 15px; width: 120px;
+    }
+    .icon-wrapper:hover { background: rgba(255,255,255,0.1); }
+    #taskbar {
+      position: absolute; bottom: 0; left: 0; width: 100%; height: 40px; background: rgba(20,20,20,0.9);
+      border-top: 1px solid #333; display: flex; align-items: center; padding: 0 20px; justify-content: space-between;
+      backdrop-filter: blur(10px); z-index: 100;
+    }
+    .start-btn { color: #fff; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 4px;}
+    .start-btn:hover { background: rgba(255,255,255,0.1); }
+    .taskbar-time { color: #fff; font-size: 0.9rem; }
+    
+    .app-window {
+      position: absolute; top: 8vh; left: 10vw; width: 80vw; height: 80vh;
+      background: #000; border-radius: 8px; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7); border: 1px solid #444;
+      display: flex; flex-direction: column; z-index: 50;
+      animation: popWindow 0.2s ease-out;
+    }
+    @keyframes popWindow { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .window-header {
+      height: 35px; background: #222; display: flex; justify-content: space-between; align-items: center; padding: 0 15px; border-bottom: 1px solid #111;
+    }
+    .window-title { color: #ccc; font-size: 0.9rem; }
+    .window-close { cursor: pointer; color: #888; padding: 0 8px; }
+    .window-close:hover { color: #fff; background: #e81123; border-radius: 4px; }
+    
+    .mobile-header, .mobile-only { display: none !important; }
+  }
+
+  /* Mobile Specifics */
+  @media (max-width: 768px) {
+    #os-environment {
+      background: radial-gradient(circle at 50% 0%, #2a2a35, #000);
+    }
+    #status-bar {
+      height: 30px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; color: #fff; font-size: 0.8rem; z-index: 100; position: relative;
+    }
+    #icon-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 30px 20px; justify-items: center;
+    }
+    .app-window {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: #000; display: flex; flex-direction: column; z-index: 200;
+      animation: slideUp 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .mobile-header {
+      height: 50px; background: #1a1a1a; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid #333; flex-shrink: 0;
+    }
+    .back-btn { color: #0a84ff; cursor: pointer; font-size: 1.1rem; flex: 1; display: flex; align-items: center;}
+    .back-btn::before { content: '‹'; font-size: 1.8rem; margin-right: 5px; line-height: 1; margin-bottom: 4px;}
+    .app-title { flex: 2; text-align: center; font-weight: bold; color: #fff;}
+    .mobile-header::after { content: ''; flex: 1; }
+    
+    .window-header, .pc-only { display: none !important; }
+  }
+
+  /* --- Messenger App Styles --- */
+  #messenger-panel { display: flex; width: 100%; height: 100%; background-color: var(--slack-bg); }
+  .sidebar { width: 250px; background-color: var(--slack-sidebar); padding: 20px 10px; border-right: 1px solid #333; flex-shrink: 0; display: flex; flex-direction: column; overflow-y: auto;}
+  .sidebar h2 { font-size: 1.1rem; color: #fff; margin-bottom: 20px; padding-left: 10px; }
+  .dm-list { list-style: none; margin-bottom: 20px; }
+  .dm-list li { padding: 8px 10px; color: var(--text-muted); cursor: pointer; border-radius: 4px; font-size: 0.95rem; margin-bottom: 2px;}
+  .dm-list li:hover { background-color: #2C2D30; color: #fff; }
+  .dm-list li::before { content: '● '; color: #2E7D32; font-size: 0.8em; }
+  
+  .chat-area { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--slack-bg); }
+  .chat-header { padding: 15px 20px; border-bottom: 1px solid #333; font-weight: bold; font-size: 1.2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;}
+  .chat-header .status { color: var(--red-alert); font-size: 0.9rem; animation: blink 1s infinite; background: rgba(211,47,47,0.1); padding: 4px 8px; border-radius: 4px;}
+  .chat-messages { flex: 1; padding: 20px; overflow-y: auto; }
+  .message { display: flex; margin-bottom: 20px; }
+  .avatar { width: 40px; height: 40px; border-radius: 4px; background-color: #444; margin-right: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; flex-shrink: 0; border: 1px solid #555; }
+  .avatar:hover { border-color: var(--text-main); }
+  .msg-content { flex: 1; min-width: 0; }
+  .msg-content .author { font-weight: bold; margin-bottom: 5px; cursor: pointer; color: #fff; display: inline-block; }
+  .msg-content .author:hover { text-decoration: underline; }
+  .msg-content .time { font-size: 0.8rem; color: var(--text-muted); margin-left: 8px; font-weight: normal; }
+  .msg-content .text { line-height: 1.5; word-wrap: break-word; color: #ddd; font-family: sans-serif; }
+
+  @media (max-width: 768px) {
+    #messenger-panel { flex-direction: column; }
+    .sidebar { width: 100%; padding: 10px; border-right: none; border-bottom: 1px solid #333; }
+    .sidebar h2 { display: none; }
+    .dm-list { display: flex; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 0; padding-bottom: 5px; gap: 10px; }
+    .dm-list li { white-space: nowrap; margin-bottom: 0; background: #222; }
+    .chat-header { font-size: 1rem; }
+    .chat-header .status { font-size: 0.8rem; }
+  }
+
+  /* --- Gallery App Styles --- */
+  #community-panel { background-color: var(--board-bg); padding: 20px; width: 100%; height: 100%; overflow-y: auto; }
+  .board-header { border-bottom: 2px solid var(--red-alert); padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end;}
+  .board-header h2 { font-size: 1.5rem; color: #fff; }
+  .board-header span { color: var(--red-alert); font-weight: bold; font-size: 0.9rem; animation: blink 2s infinite; }
+  .post-list { list-style: none; }
+  .post-item { background-color: #1a1a1a; padding: 15px; margin-bottom: 10px; border-left: 4px solid #333; cursor: pointer; transition: all 0.2s; border-radius: 0 4px 4px 0;}
+  .post-item:hover { border-color: var(--red-alert); background-color: #222; transform: translateX(5px); }
+  .post-title { font-size: 1.05rem; color: #fff; margin-bottom: 10px; font-weight: bold; font-family: sans-serif;}
+  .post-meta { font-size: 0.85rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px;}
+
+  /* Modal */
+  #modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.85); z-index: 9000; display: none;
+    justify-content: center; align-items: center; padding: 20px;
+  }
+  .modal-content {
+    background-color: #1a1a1a; border: 1px solid var(--red-alert); padding: 30px; border-radius: 8px;
+    width: 100%; max-width: 500px; color: #fff; position: relative;
+    box-shadow: 0 0 30px rgba(211, 47, 47, 0.3);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #666; transition: color 0.2s; line-height: 1;}
+  .close-btn:hover { color: #fff; }
+  .npc-header { display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 20px; }
+  .npc-avatar { width: 70px; height: 70px; background-color: #333; border: 2px solid var(--red-alert); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; margin-right: 20px; font-weight: bold; flex-shrink: 0;}
+  .npc-info h3 { margin-bottom: 5px; font-size: 1.4rem; }
+  .npc-info .role { color: var(--red-alert); font-size: 0.95rem; font-weight: bold; }
+  .npc-desc p { margin-bottom: 10px; line-height: 1.6; color: #ddd; font-size: 1rem; font-family: sans-serif;}
+  .npc-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .npc-tags span { display: inline-block; background: #2a2a2a; color: #aaa; padding: 6px 10px; border-radius: 20px; font-size: 0.85rem; border: 1px solid #444; }
+
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro" onclick="closeIntro()">
+  <div class="broken-screen"></div>
+  <div class="intro-text">"가족 같은 회사라더니,<br>진짜 가X이 되었습니다"</div>
+  <div class="sub-text">[ 화면을 탭하여 부팅 ]</div>
+</div>
+
+<!-- OS Environment -->
+<div id="os-environment">
+  <div id="status-bar" class="mobile-only">
+    <span id="mobile-time">14:00</span>
+    <span> LTE 🔋 12%</span>
+  </div>
+
+  <div id="icon-grid">
+    <div class="icon-wrapper" onclick="openApp('messenger')">
+      <div class="app-icon slack-icon"></div>
+      <div class="icon-label">사내 메신저</div>
+    </div>
+    <div class="icon-wrapper" onclick="openApp('gallery')">
+      <div class="app-icon gallery-icon"></div>
+      <div class="icon-label">닼판 갤러리</div>
+    </div>
+  </div>
+
+  <div id="taskbar" class="pc-only">
+    <div class="start-btn">⊞ 시작</div>
+    <div class="taskbar-time" id="pc-time">오후 2:00</div>
+  </div>
+
+  <!-- App Window 1: Messenger -->
+  <div id="app-messenger" class="app-window" style="display: none;">
+    <div class="window-header pc-only">
+      <div class="window-title">데스마치 소프트 - 사내 메신저</div>
+      <div class="window-close" onclick="closeApp('messenger')">✖</div>
+    </div>
+    <div class="mobile-header mobile-only">
+      <div class="back-btn" onclick="closeApp('messenger')">뒤로</div>
+      <div class="app-title">메신저</div>
+    </div>
+    <div class="app-content">
+      <div id="messenger-panel">
+        <div class="sidebar">
+          <h2>데스마치 소프트</h2>
+          <div class="pc-only" style="font-size:0.85rem; color:#888; padding-left:10px; margin-top: 15px; margin-bottom:10px;">직원 목록</div>
+          <ul class="dm-list" id="dm-list-container">
+            <!-- Rendered by JS -->
+          </ul>
+        </div>
+        <div class="chat-area">
+          <div class="chat-header">
+            <span># 개발팀_긴급</span>
+            <span class="status">SERVER ERROR - 99% PACKET LOSS</span>
+          </div>
+          <div class="chat-messages" id="chat-messages-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Window 2: Gallery -->
+  <div id="app-gallery" class="app-window" style="display: none;">
+    <div class="window-header pc-only">
+      <div class="window-title">다크 판타지아 갤러리 - 브라우저</div>
+      <div class="window-close" onclick="closeApp('gallery')">✖</div>
+    </div>
+    <div class="mobile-header mobile-only">
+      <div class="back-btn" onclick="closeApp('gallery')">홈</div>
+      <div class="app-title">갤러리</div>
+    </div>
+    <div class="app-content">
+      <div id="community-panel">
+        <div class="board-header">
+          <h2>다크 판타지아 갤러리</h2>
+          <span>[서버 응답 없음]</span>
+        </div>
+        <ul class="post-list" id="post-list-container">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NPC Modal -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeModal(true)">&times;</span>
+    <div class="npc-header">
+      <div class="npc-avatar" id="modal-avatar">?</div>
+      <div class="npc-info">
+        <h3 id="modal-name">이름</h3>
+        <div class="role" id="modal-role">직책</div>
+      </div>
+    </div>
+    <div class="npc-desc" id="modal-desc">
+    </div>
+    <div class="npc-tags" id="modal-tags">
+    </div>
+  </div>
+</div>
+
+<script>
+  function closeIntro() {
+    const intro = document.getElementById('intro');
+    intro.style.opacity = '0';
+    intro.style.transition = 'opacity 0.5s ease';
+    setTimeout(() => { intro.style.display = 'none'; }, 500);
+  }
+
+  function openApp(appName) {
+    document.getElementById(`app-${appName}`).style.display = 'flex';
+  }
+
+  function closeApp(appName) {
+    document.getElementById(`app-${appName}`).style.display = 'none';
+  }
+
+  // Update real time
+  function updateTime() {
+    const now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    const ampm = h >= 12 ? '오후' : '오전';
+    const pcH = h % 12 || 12;
+    const padM = m.toString().padStart(2, '0');
+    
+    document.getElementById('mobile-time').innerText = `${h.toString().padStart(2, '0')}:${padM}`;
+    document.getElementById('pc-time').innerText = `${ampm} ${pcH}:${padM}`;
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
+
+  const npcs = {
+    "brian": { name: "김동욱", nickname: "Brian", role: "데스마치소프트 CEO", desc: "현실 도피형 허세 남발. 블록체인이나 AI로 피벗(Pivot)하자고 헛소리 중이며, 불리하면 잠수탐.", tags: ["ESFP", "영포티", "책임회피", "야반도주준비", "가르마펌", "골프채"] },
+    "emma": { name: "최유진", nickname: "Emma", role: "신입기획자", desc: "'망겜 섭종 브이로그 찍는 중인데요?' 상황 파악 못 하고 해맑음. 회사 비품 몰래 챙기는 중.", tags: ["INTP", "맑은눈의광인", "브이로거", "집게핀", "에어팟"] },
+    "david": { name: "정도윤", nickname: "David", role: "클라이언트 프로그래머", desc: "버그 픽스 지시엔 '퇴사자 코드라 못 건드림' 시전. 업무 시간에 딴 회사 코딩테스트 응시 중.", tags: ["ISTP", "조용한퇴사", "알빠노", "포트폴리오정리", "스마트워치"] },
+    "chloe": { name: "박지은", nickname: "Chloe", role: "기획팀장", desc: "신경질적 쇳소리, 험한 말 장전. 모두가 도망친 배에서 혼자 서버 내릴 준비하며 오열 중.", tags: ["ISTJ", "분노조절장애", "위장약복용", "총알받이", "초점없는 눈"] },
+    "luna": { name: "이수아", nickname: "Luna", role: "마케팅고문 (사장여친)", desc: "회사 모니터랑 커피머신 중고마켓에 올리는 중. '오빠 이 회사 망한 거지?' 눈치 없이 묻는다.", tags: ["ESFJ", "월급루팡", "눈치제로", "당근마켓매니아", "명품백"] },
+    "kevin": { name: "강태호", nickname: "Kevin", role: "서버개발자", desc: "복사 버그 터진 모니터 보며 실성한 듯 웃음. 서버 플러그 뽑아버리고 싶은 충동 억누르는 중.", tags: ["INFP", "멘탈붕괴", "수면부족", "체념", "더벅머리"] },
+    "sophia": { name: "송가영", nickname: "Sophia", role: "CS운영", desc: "회사 공식 계정으로 사장 욕 올릴까 고민 중. 유저들 항의 메일에 '저도 동의합니다' 답장 보냄.", tags: ["ISFP", "흑화", "내부고발자", "프락치", "무릎담요"] },
+    
+    // External
+    "truck": { name: "차민재", nickname: "어둠의흑염룡", role: "트럭시위주최자 (랭킹1위)", desc: "본사 앞에 본인 포르쉐 주차해 입구 막음. 사장 멱살 잡으러 로비에서 대기 중.", tags: ["ESTP", "영앤리치", "환불소송준비", "포르쉐"] },
+    "free2play": { name: "이지훈", nickname: "무과금전사", role: "무과금 어그로꾼", desc: "커뮤니티에 '데스마치 야반도주 오피셜 떴다' 찌라시 살포. 회사 망하는 거 직관하러 옴.", tags: ["ENTP", "잼민이", "커뮤니티중독", "분탕", "교복"] },
+    "ahjae": { name: "황용식", nickname: "전사아재용식", role: "트럭시위공동주최자 (랭킹2위)", desc: "구수한 사투리. '내 돈 내놔라 이놈들아' 시위 주도. 트럭 3대 추가 발주 완료.", tags: ["ESTJ", "린저씨", "재력가", "금반지", "등산복"] },
+    "vc": { name: "서태경", nickname: "VC 심사역", role: "VC 심사역", desc: "당장 파산 신청하고 남은 자산 매각하라고 압박. 얼음장 같은 팩트폭력.", tags: ["ENTJ", "채권추심", "냉혈한", "서류가방"] },
+    "illustrator": { name: "오지수", nickname: "외주 일러스트레이터", role: "미수금 피해자", desc: "회사 로비 바닥에 주저앉아 밀린 외주비 500만 원 달라고 오열 중. 트위터 실시간 중계.", tags: ["INFP", "피켓시위", "눈물바다", "산발", "수면바지"] },
+    "youtuber": { name: "최보람", nickname: "사이버렉카 유튜버", role: "유튜버", desc: "라이브 방송 켜고 회사 진입. '구독자 여러분 지금 야반도주 현장입니다!'", tags: ["ENTP", "조회수노예", "특종하이에나", "짐벌카메라"] },
+    "lawyer": { name: "이도진", nickname: "사이버렉카 전담 변호사", role: "변호사", desc: "최보람 라이브 방송에 법률 자문역으로 동행. 선동하여 합의금 뜯어내는 게 목적.", tags: ["ENTP", "수임료사냥꾼", "기회주의자", "화려한 넥타이"] },
+    "landlord": { name: "정우석", nickname: "건물주 아들", role: "외부세력", desc: "밀린 월세 석 달 치 내놓으라며 사무실 전원 차단기 내리려고 함.", tags: ["ESTJ", "갑질", "안하무인", "용역대동"] }
+  };
+
+  const chats = [
+    { id: "chloe", time: "14:02", msg: "@Brian 사장님 서버 내릴까요? 유저들 본사 로비 부수고 들어오기 직전입니다." },
+    { id: "brian", time: "14:05", msg: "팀장님 멘탈 잡으세요~ 위기를 기회로! 전 일단 외부 미팅 있어서 나갑니다." },
+    { id: "emma", time: "14:08", msg: "앗 사장님 골프채 챙겨가시네요! 브이로그에 담아야지 📸" },
+    { id: "david", time: "14:15", msg: "재화 복사 버그 퇴사자가 짠 코드라 저 못 고쳐요. 알빠노" },
+    { id: "kevin", time: "14:20", msg: "하하하하하하하하하 서버 플러그 뽑아도 되나요 하하" },
+    { id: "luna", time: "14:30", msg: "저기요 탕비실 커피머신 당근에 올렸는데 누가 산대요! 선 뺄게요~" },
+    { id: "sophia", time: "14:35", msg: "유저 환불 문의 메일에 '저도 환불받고 싶네요' 라고 보냈습니다. 수고하십쇼." },
+  ];
+
+  const posts = [
+    { id: "truck", title: "로비 뚫기 직전이다. X동욱 딱대라", views: "14.2k", time: "1분 전" },
+    { id: "free2play", title: "[속보] 데스마치 직원들 모니터 들고 튀는중 ㅋㅋㅋ", views: "25k", time: "3분 전" },
+    { id: "ahjae", title: "트럭 3대 추가 발주했심더. 형님들 힘 보태주이소", views: "8.9k", time: "10분 전" },
+    { id: "youtuber", title: "🔴[LIVE] 야반도주 현장 급습! 구독과 좋아요 부탁드려요!", views: "50k", time: "15분 전" },
+    { id: "illustrator", title: "밀린 외주비 500만원... 로비에서 시위중입니다 (타래)", views: "3.2k", time: "22분 전" },
+    { id: "landlord", title: "이 건물 관리인입니다. 3층 겜회사 전기 내립니다 ㅅㄱ", views: "12k", time: "30분 전" },
+    { id: "vc", title: "[공시] (주)데스마치 소프트 파산 및 자산 매각 관련", views: "4.5k", time: "1시간 전" },
+    { id: "lawyer", title: "데스마치 소프트 환불 집단소송 피해자 모집합니다.", views: "19k", time: "1시간 30분 전" }
+  ];
+
+  window.onload = () => {
+    // Render DM list
+    const dmList = document.getElementById('dm-list-container');
+    ["brian", "emma", "david", "chloe", "luna", "kevin", "sophia"].forEach(id => {
+      let li = document.createElement('li');
+      li.innerText = npcs[id].name + " (" + npcs[id].nickname + ")";
+      li.onclick = () => openModal(id);
+      dmList.appendChild(li);
+    });
+
+    // Render Chats
+    const chatContainer = document.getElementById('chat-messages-container');
+    chats.forEach(chat => {
+      let div = document.createElement('div');
+      div.className = 'message';
+      div.innerHTML = `
+        <div class="avatar" onclick="openModal('${chat.id}')">${npcs[chat.id].name[0]}</div>
+        <div class="msg-content">
+          <div class="author" onclick="openModal('${chat.id}')">${npcs[chat.id].name} <span class="time">${chat.time}</span></div>
+          <div class="text">${chat.msg}</div>
+        </div>
+      `;
+      chatContainer.appendChild(div);
+    });
+
+    // Render Posts
+    const postContainer = document.getElementById('post-list-container');
+    posts.forEach(post => {
+      let li = document.createElement('li');
+      li.className = 'post-item';
+      li.onclick = () => openModal(post.id);
+      li.innerHTML = `
+        <div class="post-title">${post.title}</div>
+        <div class="post-meta">
+          <span>작성자: <b style="color:var(--text-main)">${npcs[post.id].nickname}</b></span>
+          <span>조회수 ${post.views} · ${post.time}</span>
+        </div>
+      `;
+      postContainer.appendChild(li);
+    });
+  };
+
+  function openModal(id) {
+    const npc = npcs[id];
+    if(!npc) return;
+    document.getElementById('modal-avatar').innerText = npc.name[0];
+    document.getElementById('modal-name').innerText = `${npc.name} (${npc.nickname})`;
+    document.getElementById('modal-role').innerText = npc.role;
+    document.getElementById('modal-desc').innerHTML = `<p>${npc.desc}</p>`;
+    
+    const tagsContainer = document.getElementById('modal-tags');
+    tagsContainer.innerHTML = '';
+    npc.tags.forEach(tag => {
+      let span = document.createElement('span');
+      span.innerText = "#" + tag;
+      tagsContainer.appendChild(span);
+    });
+    
+    document.getElementById('modal-overlay').style.display = 'flex';
+  }
+
+  function closeModal(force = false) {
+    if(force || event.target.id === 'modal-overlay') {
+      document.getElementById('modal-overlay').style.display = 'none';
+    }
+  }
+</script>
+</body>
+</html>
